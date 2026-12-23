@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio: about, skills, projects and contact.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before the page paints.
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#home" class="logo" data-bind="name"></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero container">
+      <div class="hero-text">
+        <p class="hello">Hello, I am</p>
+        <h1 data-bind="name"></h1>
+        <p class="role" data-bind="title"></p>
+        <p class="intro" data-bind="intro"></p>
+        <div class="actions">
+          <a href="#contact" class="btn primary">Hire Me</a>
+          <a href="#projects" class="btn">View Projects</a>
+          <a id="cvBtn" class="btn ghost" download>Download CV</a>
+        </div>
+      </div>
+      <img id="photo" class="avatar" alt="Profile picture" width="320" height="320">
+    </section>
+
+    <section id="about" class="section">
+      <div class="container reveal">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div id="aboutText"></div>
+          <aside class="card">
+            <h3>Education</h3>
+            <p id="aboutEdu"></p>
+            <h3>Interests</h3>
+            <ul class="tags" id="interests"></ul>
+            <h3>Career goal</h3>
+            <p data-bind="careerGoal"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="container reveal">
+        <h2>Skills</h2>
+        <div class="grid" id="skillGrid"></div>
+      </div>
+    </section>
+
+    <section id="journey" class="section">
+      <div class="container reveal">
+        <h2>Education &amp; Experience</h2>
+        <div class="grid">
+          <div><h3>Education</h3><ol class="timeline" id="education"></ol></div>
+          <div><h3>Experience</h3><ol class="timeline" id="experience"></ol></div>
+          <div><h3>Training &amp; Certifications</h3><ol class="timeline" id="certifications"></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt">
+      <div class="container reveal">
+        <h2>Projects</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container reveal">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <p>Have a job, internship or project in mind? Send me a message.</p>
+            <p><strong>Email:</strong> <a id="emailLink"></a></p>
+            <p><strong>Location:</strong> <span data-bind="location"></span></p>
+            <div class="actions" id="socials"></div>
+          </div>
+          <form id="contactForm" class="card">
+            <label for="cName">Name</label>
+            <input id="cName" name="name" autocomplete="name" required>
+            <label for="cEmail">Email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" required>
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" rows="5" required></textarea>
+            <button class="btn primary" type="submit">Send message</button>
+            <p id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span data-bind="name"></span></p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
